@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@400;700&family=Instrument+Serif:ital@0;1&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Nunito:wght@400;700&family=Instrument+Serif:ital@0;1&family=DM+Mono&family=Big+Shoulders+Display:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
 <style>
 :root{
   --frigo:#DDEFF3; --doodle:#B4D8E0; --ink:#24304A; --ink-soft:#5B6B85;
@@ -526,6 +526,94 @@ input[type=number]{width:100%;font-family:var(--ui);font-size:1.05rem;color:var(
 @keyframes cCresci{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes cStelle{from{opacity:.55}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#ciclo *,.fam-card,.ciclo-card{animation:none!important}.c-anim .c-seg{stroke-dashoffset:0}}
+
+/* ---------- progetti di Nano (blueprint, stile fisso) ---------- */
+.prog-card{display:flex;align-items:center;gap:14px;border-radius:22px;padding:16px;margin:0 0 10px;cursor:pointer;color:#E8F1FF;border:2px solid #E8F1FF;background-color:#0F4C8A;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:10px 10px;box-shadow:0 4px 0 rgba(15,76,138,.3);animation:famPop .45s .25s both}
+.prog-card b{font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:1.6rem;text-transform:uppercase;display:block;line-height:1}
+.prog-card small{font-family:'JetBrains Mono',monospace;font-size:.66rem;opacity:.85}
+#prog{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;font-family:'JetBrains Mono',monospace;color:#E8F1FF;opacity:0;pointer-events:none;transform:scale(1.04);transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1);background-color:#0F4C8A;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px);background-size:12px 12px,12px 12px,60px 60px,60px 60px;background-attachment:local}
+#prog.on{opacity:1;pointer-events:auto;transform:none}
+.p-pag{padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(100px + env(safe-area-inset-bottom,0px));min-height:100%}
+.p-top{display:flex;align-items:center;gap:12px}
+.p-btn{border:1.5px solid rgba(232,241,255,.75);background:rgba(15,76,138,.85);color:#E8F1FF;border-radius:4px;font-family:'JetBrains Mono',monospace;cursor:pointer}
+.p-back{width:42px;height:42px;display:grid;place-items:center;flex:none}
+.p-h1{font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:2.1rem;letter-spacing:1px;text-transform:uppercase;line-height:.95;margin:0}
+.p-h1 small{display:block;font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:3px;opacity:.7;font-weight:400}
+.p-quota{position:relative;margin:16px 0 4px;height:22px}
+.p-quota:before{content:"";position:absolute;left:0;right:0;top:11px;border-top:1px solid rgba(232,241,255,.6)}
+.p-quota i{position:absolute;top:5px;width:1px;height:12px;background:rgba(232,241,255,.8)}
+.p-quota span{position:absolute;left:50%;transform:translateX(-50%);top:3px;background:#0F4C8A;padding:0 8px;font-size:.62rem;letter-spacing:2px;white-space:nowrap}
+.p-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 12px}
+.p-stat div{border:1.5px solid rgba(232,241,255,.55);padding:7px 2px;text-align:center}
+.p-stat b{display:block;font-family:'Big Shoulders Display',sans-serif;font-size:1.7rem;line-height:1}
+.p-stat span{font-size:.5rem;letter-spacing:1.2px;opacity:.75}
+.p-filtri{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.p-filtri button{flex:none;font-family:inherit;font-size:.62rem;letter-spacing:1px;padding:6px 9px;border:1px dashed rgba(232,241,255,.6);background:transparent;color:#E8F1FF;cursor:pointer;text-transform:uppercase}
+.p-filtri button.on{background:#E8F1FF;color:#0F4C8A;border-style:solid;font-weight:700}
+.tav{position:relative;border:1.5px solid #E8F1FF;margin-bottom:14px;background:rgba(15,76,138,.75);cursor:pointer;animation:famPop .4s both}
+.tav-c{display:flex;gap:10px;padding:12px}
+.dis{flex:none;width:84px;height:84px;border:1px solid rgba(232,241,255,.5);display:grid;place-items:center;position:relative}
+.dis svg{width:66px;height:66px;fill:none;stroke:#E8F1FF;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dis em{position:absolute;bottom:2px;right:4px;font-style:normal;font-size:.45rem;opacity:.6}
+.tav-i{flex:1;min-width:0}
+.tav-i h2{font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:1.4rem;text-transform:uppercase;letter-spacing:.5px;line-height:1;margin:0;overflow-wrap:anywhere}
+.st{display:inline-block;margin:5px 0 6px;font-size:.53rem;letter-spacing:1.5px;padding:2px 6px;font-weight:700;color:#0B2540}
+.st-attivo{background:#7CF2C4}.st-pausa{background:#FFD66B}.st-pezzi{background:#FF9E7A}.st-idea{background:#D9C8FF}.st-finito{background:#E8F1FF}
+.pross{font-size:.66rem;line-height:1.35}
+.pross b{font-size:.53rem;letter-spacing:1.5px;opacity:.7;display:block;font-weight:400}
+.quota{position:relative;margin:2px 12px 10px;height:16px}
+.quota .l{position:absolute;left:0;right:34px;top:8px;border-top:1px solid rgba(232,241,255,.4)}
+.quota .p{position:absolute;left:0;top:6px;height:5px;background:#E8F1FF;transition:width .6s cubic-bezier(.3,1.2,.5,1)}
+.quota .t{position:absolute;top:2px;width:1px;height:13px;background:#E8F1FF}
+.quota span{position:absolute;right:0;top:-1px;font-size:.58rem;font-weight:700}
+.cart{display:grid;grid-template-columns:1fr 1fr .7fr 1.2fr;border-top:1.5px solid #E8F1FF;font-size:.5rem;letter-spacing:1px}
+.cart div{padding:4px 6px;border-right:1px solid rgba(232,241,255,.6);min-width:0}.cart div:last-child{border:0}
+.cart b{display:block;font-size:.62rem;letter-spacing:0;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.matita{font-family:'Nothing You Could Do',cursive;color:#FFE88A;font-size:1.05rem;line-height:1.2}
+.tav .matita{position:absolute;right:10px;top:-13px;transform:rotate(-5deg);max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#0F4C8A;padding:0 4px}
+.p-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border:2px solid #E8F1FF;background:#0F4C8A;color:#E8F1FF;font-family:'Big Shoulders Display',sans-serif;font-size:2.2rem;box-shadow:4px 4px 0 rgba(0,0,0,.25);cursor:pointer;z-index:2}
+.p-vuoto{border:1.5px dashed rgba(232,241,255,.6);padding:20px;text-align:center;font-size:.75rem;line-height:1.5}
+.p-vuoto .matita{display:block;font-size:1.4rem;margin-bottom:6px}
+#pDett{position:fixed;inset:0;z-index:3;overflow-y:auto;background:inherit;background-color:#0F4C8A;background-image:inherit;background-size:inherit;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+#pDett.on{transform:none}
+.d-sez{margin-top:18px}
+.d-sez h3{font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:2px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #E8F1FF;padding-bottom:3px}
+.d-sez h3 span{font-family:'JetBrains Mono',monospace;font-weight:400;font-size:.6rem;letter-spacing:1px;opacity:.8}
+.passo{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(232,241,255,.3);font-size:.78rem}
+.passo .box{flex:none;width:20px;height:20px;border:1.5px solid #E8F1FF;display:grid;place-items:center;cursor:pointer;font-weight:700}
+.passo.fatto span:not(.box){text-decoration:line-through;opacity:.55}
+.passo span:not(.box){flex:1;min-width:0;overflow-wrap:anywhere}
+.passo.fatto .box{background:#7CF2C4;color:#0B2540;border-color:#7CF2C4}
+.x{border:0;background:none;color:#E8F1FF;opacity:.55;font-size:1rem;cursor:pointer;padding:2px 6px}
+.riga-add{display:flex;gap:6px;margin-top:8px}
+.riga-add input,.p-campo input,.p-campo select,.p-campo textarea,.riga-add textarea{flex:1;min-width:0;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#E8F1FF;background:rgba(11,37,64,.55);border:1.5px solid rgba(232,241,255,.6);border-radius:3px;padding:9px}
+.riga-add input::placeholder,.p-campo input::placeholder,textarea::placeholder{color:rgba(232,241,255,.5)}
+.riga-add button{flex:none;padding:0 14px;font-weight:700}
+.mat{display:grid;grid-template-columns:1fr auto auto;gap:4px 8px;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(232,241,255,.3);font-size:.74rem}
+.mat .n{min-width:0;overflow-wrap:anywhere}.mat .n a{color:#9FD0FF;font-size:.62rem;margin-left:4px}
+.mat .q{font-size:.66rem;opacity:.85;text-align:right;white-space:nowrap}
+.ms{font-family:inherit;font-size:.52rem;letter-spacing:1px;font-weight:700;padding:3px 6px;border:0;cursor:pointer;color:#0B2540}
+.ms-comprare{background:#FF9E7A}.ms-ordinato{background:#FFD66B}.ms-arrivato{background:#7CF2C4}
+.tot{display:flex;justify-content:space-between;font-size:.7rem;margin-top:6px;font-weight:700}
+.nota-p{position:relative;padding:8px 10px 8px 12px;margin-bottom:8px;border-left:3px solid #FFE88A;background:rgba(11,37,64,.4)}
+.nota-p.fissa{border-left-color:#7CF2C4}
+.nota-p .matita{font-size:1.15rem;overflow-wrap:anywhere}
+.nota-p small{display:flex;justify-content:space-between;align-items:center;font-size:.55rem;opacity:.7;margin-top:3px}
+.d-azioni{display:flex;gap:8px;margin-top:22px}.d-azioni button{flex:1;padding:12px;font-weight:700;font-size:.72rem;letter-spacing:1px}
+.p-velo{position:fixed;inset:0;background:rgba(5,20,40,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:4}
+.p-velo.on{opacity:1;pointer-events:auto}
+.p-panel{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:88vh;overflow-y:auto;padding:12px 16px calc(20px + env(safe-area-inset-bottom,0px));background-color:#0D426F;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:12px 12px;border-top:2px solid #E8F1FF;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.p-panel.on{transform:none}
+.p-panel h3{font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:1.6rem;text-transform:uppercase;margin:0 0 10px}
+.p-campo{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:.58rem;letter-spacing:1.5px}
+.p-campo select option{color:#0B2540}
+.p-scelte{display:flex;flex-wrap:wrap;gap:6px}
+.p-scelte button{font-family:inherit;font-size:.62rem;letter-spacing:1px;padding:7px 9px;border:1px dashed rgba(232,241,255,.7);background:transparent;color:#E8F1FF;cursor:pointer;text-transform:uppercase}
+.p-scelte button.on{background:#E8F1FF;color:#0F4C8A;border-style:solid;font-weight:700}
+.p-ok{width:100%;padding:13px;margin-top:6px;font-family:'Big Shoulders Display',sans-serif;font-size:1.3rem;letter-spacing:2px;background:#E8F1FF;color:#0F4C8A;border:0;cursor:pointer}
+.compra{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(232,241,255,.3);font-size:.74rem}
+.compra span{flex:1;min-width:0}.compra small{display:block;font-size:.55rem;opacity:.7}
+@media (prefers-reduced-motion:reduce){.tav,.prog-card{animation:none!important}}
 </style>
 </head>
 <body>
@@ -698,6 +786,24 @@ input[type=number]{width:100%;font-family:var(--ui);font-size:1.05rem;color:var(
   <div class="c-panel" id="cPanel"></div>
 </div>
 
+<!-- progetti di Nano: tavole in stile blueprint -->
+<div id="prog" aria-hidden="true">
+  <div class="p-pag">
+    <div class="p-top">
+      <button class="p-btn p-back" id="pIndietro" aria-label="Indietro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8F1FF" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 class="p-h1"><small id="pRev">TAVOLA GENERALE</small>I progetti di Nano</h1>
+    </div>
+    <div class="p-quota"><i style="left:0"></i><i style="right:0"></i><span id="pQuota"></span></div>
+    <div class="p-stat" id="pStat"></div>
+    <div class="p-filtri" id="pFiltri"></div>
+    <div id="pLista"></div>
+  </div>
+  <button class="p-fab" id="pNuovo" aria-label="Nuovo progetto">+</button>
+  <div id="pDett"><div class="p-pag" id="pDettC"></div></div>
+  <div class="p-velo" id="pVelo"></div>
+  <div class="p-panel" id="pPanel"></div>
+</div>
+
 <div id="accesso">
   <h1 class="logo">Rigordati!!</h1>
   <p>Il frigo di casa, ma nel telefono. Entra con il tuo account Google.</p>
@@ -714,7 +820,7 @@ import { getAuth, initializeAuth, indexedDBLocalPersistence, signInWithCredentia
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, serverTimestamp, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { getMessaging, getToken, isSupported } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js';
 
-const VERSIONE = 'v0.6.3';
+const VERSIONE = 'v0.7.0';
 const REPO = 'wolve666/Rigordati-';
 // APK (Capacitor) o versione web?
 const NATIVO = !!window.Capacitor?.isNativePlatform?.();
@@ -969,6 +1075,9 @@ $('velo').onclick = () => chiudiFoglio();
 let saltaPop = false;
 window.addEventListener('popstate', () => {
   if (saltaPop) { saltaPop = false; return; }
+  if (pPanelOn) { chiudiPPanel(); return; }
+  if (pDett) { chiudiDett(); return; }
+  if (progAperto) { chiudiProg(); return; }
   if (cPanel) { chiudiPanel(); return; }
   if (cicloAperto) { chiudiCiclo(); return; }
   if (foglioAperto) { chiudiFoglio(true); return; }
@@ -976,10 +1085,10 @@ window.addEventListener('popstate', () => {
 });
 // tasto indietro del telefono (APK): chiude pannelli, ciclo, fogli e schede; sul calendario manda l'app in sottofondo
 if (NATIVO && P.App) P.App.addListener('backButton', () => {
-  const aperto = cPanel || cicloAperto || foglioAperto || attuale() !== 'v-cal';
+  const aperto = pPanelOn || pDett || progAperto || cPanel || cicloAperto || foglioAperto || attuale() !== 'v-cal';
   if (!aperto) { P.App.minimizeApp(); return; }
   if (history.state) { history.back(); return; }
-  if (cPanel) chiudiPanel(); else if (cicloAperto) chiudiCiclo(); else if (foglioAperto) chiudiFoglio(true); else vaiA('v-cal', false);
+  if (pPanelOn) chiudiPPanel(); else if (pDett) chiudiDett(); else if (progAperto) chiudiProg(); else if (cPanel) chiudiPanel(); else if (cicloAperto) chiudiCiclo(); else if (foglioAperto) chiudiFoglio(true); else vaiA('v-cal', false);
 });
 
 /* ---------- nuovo ---------- */
@@ -1268,6 +1377,7 @@ function cacca(u, px = 40) {
 
 function avviaFamiglia(u) {
   fermaFamiglia();
+  avviaProgetti();
   staccaFam = onSnapshot(famCol, snap => {
     famErr = ''; fam = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     disegna(); disegnaFamiglia(); if (foglioAperto === 'fBimbo') corpoBimbo(); programmaPromemoria();
@@ -1280,7 +1390,8 @@ function avviaFamiglia(u) {
 function fermaFamiglia() {
   if (staccaFam) { staccaFam(); staccaFam = null; }
   if (staccaCiclo) { staccaCiclo(); staccaCiclo = null; }
-  fam = []; ciclo = null;
+  if (staccaProg) { staccaProg(); staccaProg = null; }
+  fam = []; ciclo = null; progetti = [];
 }
 
 function disegnaFamiglia() {
@@ -1301,12 +1412,13 @@ function disegnaFamiglia() {
   const fine = piu(oggiS, 14);
   const pr = eventi().filter(e => ['visita', 'sport', 'impegno', 'medicina'].includes(e.cat) && e.data >= oggiS && e.data <= fine).sort((a, b) => quando(a).localeCompare(quando(b))).slice(0, 8);
   if (pr.length) h += `<div class="titolo-sez piccolo">Prossimi giorni</div><div class="lista" id="famProssimi">${pr.map(bigliettoFam).join('')}</div>`;
-  h += `<div class="ciclo-card" id="cicloCard"><span class="imp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFB3C8" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3M8.5 15a4 4 0 0 1 0-6M15.5 15c.5-2 .5-4-.5-5.5M6 18a9 9 0 0 1 0-12M18 18c1-2.5 1.5-5 .5-8M12 6.5a5 5 0 0 1 3 1"/></svg></span><span><b>il mio ciclo</b><small>Solo tuo, si apre con l'impronta</small></span></div>`;
+  h += `<div class="ciclo-card" id="cicloCard"><span class="imp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFB3C8" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3M8.5 15a4 4 0 0 1 0-6M15.5 15c.5-2 .5-4-.5-5.5M6 18a9 9 0 0 1 0-12M18 18c1-2.5 1.5-5 .5-8M12 6.5a5 5 0 0 1 3 1"/></svg></span><span><b>il mio ciclo</b><small>Solo tuo, si apre con l'impronta</small></span></div>` + cardProgHtml();
   el.innerHTML = h;
   el.querySelectorAll('.fam-card').forEach(c => c.onclick = () => apriBimbo(c.dataset.b));
   if ($('famAgg')) $('famAgg').onclick = () => apriFiglio(null);
   legaFam(el);
   $('cicloCard').onclick = apriCiclo;
+  $('progCard').onclick = apriProg;
 }
 function legaFam(el) { el.querySelectorAll('.b-fam').forEach(b => b.onclick = () => apriEvento(b.dataset.e)); }
 
@@ -1772,6 +1884,198 @@ $('cFile').onchange = async () => {
   toast(`Importati ${n} giorni e ${c.inizi.length} cicli da Clue`);
   if (c.ultimo) { cGiorno = c.oggiS; disegnaCiclo(true); }
 };
+
+/* ---------- progetti di Nano: tavole blueprint condivise ---------- */
+const progCol = collection(db, 'progetti');
+let progetti = [], staccaProg = null, progErr = '', progAperto = false, pDett = null, pPanelOn = false, pFiltro = 'tutti';
+const P_TIPI = { app: 'App', elettronica: 'Elettronica', legno: 'Legno', officina: 'Officina', casa: 'Casa', altro: 'Altro' };
+const P_STATI = { idea: 'Idea', attivo: 'Attivo', pezzi: 'Attesa pezzi', pausa: 'In pausa', finito: 'Finito' };
+const P_ORD = { attivo: 0, pezzi: 1, idea: 2, pausa: 3, finito: 4 };
+const M_STATI = ['comprare', 'ordinato', 'arrivato'];
+const P_DIS = {
+  app: '<rect x="20" y="6" width="30" height="58" rx="5"/><path d="M30 12h10M26 20h18M26 28h18M26 36h12"/><circle cx="35" cy="56" r="2.5"/><path d="M8 6v58M6 6h4M6 64h4" stroke-dasharray="2 2"/>',
+  elettronica: '<rect x="10" y="14" width="50" height="34" rx="3"/><rect x="15" y="19" width="40" height="24"/><path d="M22 36l6-8 6 5 6-9 8 12"/><circle cx="35" cy="54" r="3"/><path d="M5 60h60" stroke-dasharray="2 3"/><path d="M10 10v-4M60 10v-4M10 8h50"/>',
+  legno: '<rect x="8" y="8" width="54" height="54"/><path d="M8 22h54M8 36h54M8 50h54"/><circle cx="35" cy="15" r="1.5"/><circle cx="35" cy="29" r="1.5"/><circle cx="35" cy="43" r="1.5"/><path d="M66 8v54M64 8h4M64 62h4"/>',
+  officina: '<circle cx="14" cy="50" r="9"/><circle cx="56" cy="50" r="9"/><path d="M14 50h30l12-36h-8M48 14h10"/><path d="M14 50l4-6"/><path d="M4 64h62" stroke-dasharray="2 3"/>',
+  casa: '<path d="M8 32 35 10l27 22M14 28v32h42V28"/><path d="M29 60V44h12v16"/><path d="M66 10v50M64 10h4M64 60h4" stroke-dasharray="2 2"/>',
+  altro: '<circle cx="35" cy="35" r="10"/><path d="M35 13v8M35 49v8M13 35h8M49 35h8M19 19l6 6M45 45l6 6M19 51l6-6M45 25l6-6"/><circle cx="35" cy="35" r="24" stroke-dasharray="3 4"/>'
+};
+const nomeProg = () => 'I progetti di Nano';
+const avanz = p => { const a = p.passi || []; return a.length ? Math.round(a.filter(x => x.fatto).length / a.length * 100) : (p.stato === 'finito' ? 100 : 0); };
+const spesa = p => (p.materiali || []).reduce((t, m) => t + (+m.prezzo || 0) * (+m.q || 1), 0);
+const mmAA = s => { if (!s) return '–'; const d = daIso(s); return `${MESI[d.getMonth()].slice(0, 3).toUpperCase()} ${String(d.getFullYear()).slice(2)}`; };
+const ggMese = s => { const d = daIso(s); return `${d.getDate()} ${MESI[d.getMonth()].slice(0, 3).toUpperCase()}`; };
+const euro = n => n.toFixed(2).replace('.', ',').replace(/,00$/, '') + ' €';
+
+function avviaProgetti() {
+  if (staccaProg) staccaProg();
+  staccaProg = onSnapshot(progCol, snap => {
+    progErr = ''; progetti = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    disegnaFamiglia(); if (progAperto) disegnaProg(); if (pDett) disegnaDett();
+  }, err => { progErr = err.code; disegnaFamiglia(); if (progAperto) disegnaProg(); });
+}
+function cardProgHtml() {
+  const at = progetti.filter(p => p.stato === 'attivo' || p.stato === 'pezzi').length, pa = progetti.filter(p => p.stato === 'pausa').length, id = progetti.filter(p => p.stato === 'idea').length;
+  const primo = progetti.filter(p => p.stato === 'attivo' && p.prossimo).sort((a, b) => (a.scadenza || '9').localeCompare(b.scadenza || '9'))[0];
+  const sub = progErr ? 'Su Firebase manca la regola "progetti"' : progetti.length ? `${at} attivi · ${pa} in pausa · ${id} idee${primo ? ' · prossimo: ' + esc(primo.prossimo) : ''}` : 'Idee, materiali e note: tocca per iniziare';
+  return `<div class="prog-card" id="progCard"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E8F1FF" stroke-width="1.5" stroke-linecap="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M5 9h14"/></svg><span style="min-width:0"><b>${nomeProg()}</b><small>${sub}</small></span></div>`;
+}
+
+function apriProg() {
+  progAperto = true; pFiltro = 'tutti';
+  $('prog').classList.add('on'); $('prog').setAttribute('aria-hidden', 'false'); $('prog').scrollTop = 0;
+  history.pushState({ prog: 1 }, ''); disegnaProg();
+}
+function chiudiProg() { progAperto = false; $('prog').classList.remove('on'); $('prog').setAttribute('aria-hidden', 'true'); }
+$('pIndietro').onclick = () => history.back();
+$('pNuovo').onclick = () => formProg(null);
+$('pVelo').onclick = () => history.back();
+
+function disegnaProg() {
+  const aperti = progetti.filter(p => p.stato !== 'finito');
+  const rev = Math.max(0, ...progetti.map(p => p.tav || 0));
+  $('pRev').textContent = `TAVOLA GENERALE · REV. ${rev}`;
+  $('pQuota').textContent = `${aperti.length} PROGETTI APERTI`;
+  const n = s => progetti.filter(p => s.includes(p.stato)).length;
+  $('pStat').innerHTML = [[n(['attivo', 'pezzi']), 'ATTIVI'], [n(['pausa']), 'IN PAUSA'], [n(['idea']), 'IDEE'], [n(['finito']), 'FINITI']].map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('');
+  const daComprare = progetti.filter(p => p.stato !== 'finito').flatMap(p => (p.materiali || []).filter(m => m.stato === 'comprare').map(m => ({ ...m, p })));
+  const filtri = [['tutti', 'Tutti'], ['idea', 'Idee'], ...Object.entries(P_TIPI), ['compra', `Da comprare (${daComprare.length})`], ['finito', 'Finiti']];
+  $('pFiltri').innerHTML = filtri.map(([k, t]) => `<button data-f="${k}" class="${pFiltro === k ? 'on' : ''}">${t}</button>`).join('');
+  $('pFiltri').querySelectorAll('button').forEach(b => b.onclick = () => { pFiltro = b.dataset.f; disegnaProg(); });
+  if (progErr) { $('pLista').innerHTML = `<div class="p-vuoto"><span class="matita">Manca un permesso</span>Su Firebase aggiungi la regola per la raccolta "progetti", poi riapri l'app.</div>`; return; }
+  if (pFiltro === 'compra') {
+    $('pLista').innerHTML = daComprare.length ? `<div class="d-sez"><h3>DA COMPRARE <span>${euro(daComprare.reduce((t, m) => t + (+m.prezzo || 0) * (+m.q || 1), 0))}</span></h3>${daComprare.map(m => `<div class="compra" data-p="${m.p.id}"><span>${esc(m.nome)} ${m.q > 1 ? '× ' + m.q : ''}<small>${esc(m.p.titolo)}</small></span>${m.link ? `<a href="${esc(m.link)}" target="_blank" rel="noopener" style="color:#9FD0FF;font-size:.6rem">NEGOZIO</a>` : ''}</div>`).join('')}</div>`
+      : `<div class="p-vuoto"><span class="matita">Niente da comprare</span>I materiali "da comprare" di tutti i progetti finiscono qui.</div>`;
+    $('pLista').querySelectorAll('.compra').forEach(r => r.onclick = e => { if (e.target.tagName !== 'A') apriDett(r.dataset.p); });
+    return;
+  }
+  let l = progetti.filter(p => pFiltro === 'finito' ? p.stato === 'finito' : p.stato !== 'finito');
+  if (pFiltro === 'idea') l = l.filter(p => p.stato === 'idea');
+  else if (P_TIPI[pFiltro]) l = l.filter(p => p.tipo === pFiltro);
+  l.sort((a, b) => (P_ORD[a.stato] - P_ORD[b.stato]) || (b.agg || 0) - (a.agg || 0));
+  $('pLista').innerHTML = l.length ? l.map(tavola).join('') : `<div class="p-vuoto"><span class="matita">Foglio bianco</span>Tocca + per disegnare un nuovo progetto o annotare un'idea.</div>`;
+  $('pLista').querySelectorAll('.tav').forEach(t => t.onclick = () => apriDett(t.dataset.p));
+}
+function tavola(p, i = 0) {
+  const a = avanz(p), nota = (p.note || []).find(x => x.fissa);
+  const ultimo = p.stato === 'pausa' && p.fermoDa ? ['FERMO DA', `${Math.max(0, Math.round((Date.now() - p.fermoDa) / 864e5))} GG`]
+    : p.scadenza ? ['SCADENZA', ggMese(p.scadenza)] : spesa(p) ? ['SPESA', euro(spesa(p))] : ['DI', esc((p.autoreNome || '').toUpperCase())];
+  return `<div class="tav" data-p="${p.id}" style="animation-delay:${i * 50}ms">${nota ? `<span class="matita">${esc(nota.t)}</span>` : ''}
+    <div class="tav-c"><div class="dis"><svg viewBox="0 0 70 70">${P_DIS[p.tipo] || P_DIS.altro}</svg><em>FIG.${p.tav || ''}</em></div>
+    <div class="tav-i"><h2>${esc(p.titolo)}</h2><span class="st st-${p.stato}">● ${P_STATI[p.stato].toUpperCase()}</span>
+    ${p.prossimo ? `<div class="pross"><b>PROSSIMO PASSO</b>${esc(p.prossimo)}</div>` : ''}</div></div>
+    <div class="quota"><div class="l"></div><div class="p" style="width:calc((100% - 34px) * ${a / 100})"></div><div class="t" style="left:0"></div><div class="t" style="left:calc((100% - 34px) * ${a / 100})"></div><span>${a}%</span></div>
+    <div class="cart"><div>TIPO<b>${(P_TIPI[p.tipo] || 'Altro').toUpperCase()}</b></div><div>INIZIO<b>${mmAA(p.inizio)}</b></div><div>TAV.<b>${String(p.tav || 0).padStart(2, '0')}</b></div><div>${ultimo[0]}<b>${ultimo[1]}</b></div></div></div>`;
+}
+
+/* scheda di un progetto */
+function apriDett(id) { pDett = id; disegnaDett(); $('pDett').scrollTop = 0; $('pDett').classList.add('on'); history.pushState({ pdett: 1 }, ''); }
+function chiudiDett() { pDett = null; $('pDett').classList.remove('on'); }
+function salvaP(p, campi) {
+  const d = { ...campi, agg: Date.now() };
+  // stato automatico: materiali ordinati => attesa pezzi; arrivato tutto => di nuovo attivo
+  if (d.materiali) {
+    const ord = d.materiali.some(m => m.stato === 'ordinato');
+    if (ord && p.stato === 'attivo') d.stato = 'pezzi';
+    if (!ord && p.stato === 'pezzi') d.stato = 'attivo';
+  }
+  if (d.stato === 'pausa' && p.stato !== 'pausa') d.fermoDa = Date.now();
+  Object.assign(p, d); disegnaDett();
+  updateDoc(doc(db, 'progetti', p.id), d).catch(e => toast('Non salvato: ' + (e.code || e.message)));
+}
+function disegnaDett() {
+  const p = progetti.find(x => x.id === pDett); if (!p) { if (pDett) history.back(); return; }
+  const a = avanz(p), passi = p.passi || [], mat = p.materiali || [], note = [...(p.note || [])].map((n, i) => ({ ...n, i })).sort((x, y) => (y.fissa ? 1 : 0) - (x.fissa ? 1 : 0) || (y.quando || 0) - (x.quando || 0));
+  $('pDettC').innerHTML = `<div class="p-top"><button class="p-btn p-back" data-pback aria-label="Indietro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8F1FF" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 class="p-h1" style="flex:1;min-width:0;overflow-wrap:anywhere"><small>TAV. ${String(p.tav || 0).padStart(2, '0')} · ${(P_TIPI[p.tipo] || 'Altro').toUpperCase()}</small>${esc(p.titolo)}</h1>
+      <button class="p-btn" id="dMod" style="padding:8px 10px;font-size:.6rem">MODIFICA</button></div>
+    <div class="tav" style="cursor:default;margin-top:14px"><div class="tav-c"><div class="dis"><svg viewBox="0 0 70 70">${P_DIS[p.tipo] || P_DIS.altro}</svg><em>FIG.${p.tav || ''}</em></div>
+      <div class="tav-i"><span class="st st-${p.stato}" style="margin-top:0">● ${P_STATI[p.stato].toUpperCase()}</span><div class="pross"><b>PROSSIMO PASSO</b>${p.prossimo ? esc(p.prossimo) : '<i style="opacity:.6">da decidere</i>'}</div>
+      <div class="pross" style="margin-top:6px"><b>${p.autoreNome ? 'IDEA DI ' + esc(p.autoreNome.toUpperCase()) : ''}</b></div></div></div>
+      <div class="quota"><div class="l"></div><div class="p" style="width:calc((100% - 34px) * ${a / 100})"></div><div class="t" style="left:0"></div><div class="t" style="left:calc((100% - 34px) * ${a / 100})"></div><span>${a}%</span></div>
+      <div class="cart"><div>INIZIO<b>${mmAA(p.inizio)}</b></div><div>SCADENZA<b>${p.scadenza ? ggMese(p.scadenza) : '–'}</b></div><div>PASSI<b>${passi.filter(x => x.fatto).length}/${passi.length}</b></div><div>SPESA<b>${euro(spesa(p))}</b></div></div></div>
+    ${p.link ? `<a class="p-btn" href="${esc(p.link)}" target="_blank" rel="noopener" style="display:block;padding:10px;text-align:center;color:#9FD0FF;font-size:.65rem;text-decoration:none">APRI IL LINK DEL PROGETTO ↗</a>` : ''}
+    <div class="d-sez"><h3>PASSI <span>${a}%</span></h3>
+      ${passi.map((x, i) => `<div class="passo ${x.fatto ? 'fatto' : ''}"><span class="box" data-i="${i}">${x.fatto ? '✓' : ''}</span><span>${esc(x.t)}</span><button class="x" data-xp="${i}" aria-label="Togli">×</button></div>`).join('')}
+      <div class="riga-add"><input id="dPasso" placeholder="Nuovo passo" maxlength="120"><button class="p-btn" id="dPassoAgg">+</button></div></div>
+    <div class="d-sez"><h3>DISTINTA MATERIALI <span>tocca lo stato per cambiarlo</span></h3>
+      ${mat.map((m, i) => `<div class="mat"><span class="n">${esc(m.nome)}${m.link ? ` <a href="${esc(m.link)}" target="_blank" rel="noopener">NEGOZIO</a>` : ''}</span><span class="q">${m.q > 1 ? m.q + ' × ' : ''}${m.prezzo ? euro(+m.prezzo) : ''}</span><span><button class="ms ms-${m.stato}" data-m="${i}">${m.stato.toUpperCase()}</button><button class="x" data-xm="${i}" aria-label="Togli">×</button></span></div>`).join('')}
+      ${mat.length ? `<div class="tot"><span>TOTALE</span><span>${euro(spesa(p))}</span></div>` : ''}
+      <div class="riga-add"><button class="p-btn" id="dMatAgg" style="flex:1;padding:10px">+ AGGIUNGI MATERIALE</button></div></div>
+    <div class="d-sez"><h3>NOTE <span>tieni premuto per fissare</span></h3>
+      ${note.map(n => `<div class="nota-p ${n.fissa ? 'fissa' : ''}" data-n="${n.i}"><div class="matita">${esc(n.t)}</div><small><span>${n.fissa ? '📌 ' : ''}${esc(n.autore || '')} · ${n.quando ? new Date(n.quando).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) : ''}</span><span><button class="x" data-fn="${n.i}" style="font-size:.65rem">${n.fissa ? 'STACCA' : 'FISSA'}</button><button class="x" data-xn="${n.i}">×</button></span></small></div>`).join('')}
+      <div class="riga-add"><textarea id="dNota" rows="2" placeholder="Scrivi una nota a matita..." maxlength="400"></textarea><button class="p-btn" id="dNotaAgg">+</button></div></div>
+    <div class="d-azioni">${p.stato === 'finito' ? `<button class="p-btn" id="dRiapri">RIAPRI</button>` : `<button class="p-btn" id="dFinito" style="background:#E8F1FF;color:#0F4C8A">SEGNA COME FINITO</button>`}<button class="p-btn" id="dElimina">ELIMINA</button></div>`;
+  const C = $('pDettC');
+  C.querySelector('[data-pback]').onclick = () => history.back();
+  $('dMod').onclick = () => formProg(p.id);
+  C.querySelectorAll('.box').forEach(b => b.onclick = () => { const v = passi.map(x => ({ ...x })); v[+b.dataset.i].fatto = !v[+b.dataset.i].fatto; salvaP(p, { passi: v }); });
+  C.querySelectorAll('[data-xp]').forEach(b => b.onclick = () => salvaP(p, { passi: passi.filter((_, i) => i !== +b.dataset.xp) }));
+  const aggPasso = () => { const t = $('dPasso').value.trim(); if (!t) return; salvaP(p, { passi: [...passi, { t, fatto: false }], ...(p.prossimo ? {} : { prossimo: t }) }); };
+  $('dPassoAgg').onclick = aggPasso; $('dPasso').onkeydown = e => { if (e.key === 'Enter') aggPasso(); };
+  C.querySelectorAll('.ms').forEach(b => b.onclick = () => { const v = mat.map(x => ({ ...x })), m = v[+b.dataset.m]; m.stato = M_STATI[(M_STATI.indexOf(m.stato) + 1) % 3]; salvaP(p, { materiali: v }); });
+  C.querySelectorAll('[data-xm]').forEach(b => b.onclick = () => salvaP(p, { materiali: mat.filter((_, i) => i !== +b.dataset.xm) }));
+  $('dMatAgg').onclick = () => formMat(p);
+  $('dNotaAgg').onclick = () => { const t = $('dNota').value.trim(); if (!t) return; salvaP(p, { note: [...(p.note || []), { t, quando: Date.now(), autore: io.nome, fissa: false }] }); };
+  C.querySelectorAll('[data-fn]').forEach(b => b.onclick = () => { const v = (p.note || []).map(x => ({ ...x })); v[+b.dataset.fn].fissa = !v[+b.dataset.fn].fissa; salvaP(p, { note: v }); });
+  C.querySelectorAll('.nota-p').forEach(n => { let t; n.addEventListener('pointerdown', () => { t = setTimeout(() => { const v = (p.note || []).map(x => ({ ...x })); v[+n.dataset.n].fissa = !v[+n.dataset.n].fissa; salvaP(p, { note: v }); }, 550); }); ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => n.addEventListener(e, () => clearTimeout(t))); });
+  C.querySelectorAll('[data-xn]').forEach(b => b.onclick = () => { if (confirm('Cancellare la nota?')) salvaP(p, { note: (p.note || []).filter((_, i) => i !== +b.dataset.xn) }); });
+  if ($('dFinito')) $('dFinito').onclick = ev => { salvaP(p, { stato: 'finito', fine: iso(oggi()) }); coriandoli(ev.clientX, ev.clientY); toast('Progetto finito: passa in archivio'); };
+  if ($('dRiapri')) $('dRiapri').onclick = () => salvaP(p, { stato: 'attivo' });
+  $('dElimina').onclick = () => { if (!confirm(`Eliminare "${p.titolo}" con passi, materiali e note?`)) return; deleteDoc(doc(db, 'progetti', p.id)).catch(e => toast('Non eliminato: ' + e.code)); history.back(); };
+}
+
+/* pannelli: nuovo progetto / modifica, materiale */
+function apriPPanel(html) {
+  $('pPanel').innerHTML = html; $('pPanel').classList.add('on'); $('pVelo').classList.add('on');
+  if (!pPanelOn) history.pushState({ ppanel: 1 }, ''); pPanelOn = true;
+}
+function chiudiPPanel() { pPanelOn = false; $('pPanel').classList.remove('on'); $('pVelo').classList.remove('on'); }
+function formProg(id) {
+  const p = id ? progetti.find(x => x.id === id) : null;
+  let tipo = p?.tipo || 'app', stato = p?.stato || 'idea';
+  apriPPanel(`<h3>${p ? 'Modifica tavola' : 'Nuovo progetto'}</h3>
+    <label class="p-campo">TITOLO<input id="fpT" maxlength="60" value="${esc(p?.titolo || '')}" placeholder="es. Mensola del bagno"></label>
+    <div class="p-campo">TIPO<div class="p-scelte" id="fpTipo">${Object.entries(P_TIPI).map(([k, t]) => `<button data-v="${k}">${t}</button>`).join('')}</div></div>
+    <div class="p-campo">STATO<div class="p-scelte" id="fpStato">${Object.entries(P_STATI).filter(([k]) => p || k !== 'finito').map(([k, t]) => `<button data-v="${k}">${t}</button>`).join('')}</div></div>
+    <label class="p-campo">PROSSIMO PASSO<input id="fpPr" maxlength="100" value="${esc(p?.prossimo || '')}" placeholder="es. prendere le misure"></label>
+    <div class="riga" style="gap:8px"><label class="p-campo" style="flex:1">INIZIO<input type="date" id="fpIn" value="${p?.inizio || iso(oggi())}"></label><label class="p-campo" style="flex:1">SCADENZA<input type="date" id="fpSc" value="${p?.scadenza || ''}"></label></div>
+    <label class="p-campo">LINK (FACOLTATIVO)<input id="fpLk" inputmode="url" value="${esc(p?.link || '')}" placeholder="es. repository GitHub"></label>
+    <button class="p-ok" id="fpOk">${p ? 'SALVA' : 'DISEGNA LA TAVOLA'}</button>`);
+  const sel = () => { $('fpTipo').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === tipo)); $('fpStato').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === stato)); };
+  $('fpTipo').querySelectorAll('button').forEach(b => b.onclick = () => { tipo = b.dataset.v; sel(); });
+  $('fpStato').querySelectorAll('button').forEach(b => b.onclick = () => { stato = b.dataset.v; sel(); });
+  sel();
+  $('fpOk').onclick = () => {
+    const titolo = $('fpT').value.trim(); if (!titolo) { toast('Dai un nome al progetto'); return; }
+    const d = { titolo, tipo, stato, prossimo: $('fpPr').value.trim(), inizio: $('fpIn').value || iso(oggi()), scadenza: $('fpSc').value || '', link: $('fpLk').value.trim() };
+    if (d.link && !/^https?:\/\//i.test(d.link)) d.link = 'https://' + d.link;
+    if (p) salvaP(p, d);
+    else {
+      const tav = Math.max(0, ...progetti.map(x => x.tav || 0)) + 1;
+      addDoc(progCol, { ...d, tav, passi: [], materiali: [], note: [], autore: io.email, autoreNome: io.nome, creato: serverTimestamp(), agg: Date.now(), ...(stato === 'pausa' ? { fermoDa: Date.now() } : {}) }).catch(e => toast('Non salvato: ' + (e.code || e.message)));
+      toast(stato === 'idea' ? 'Idea annotata' : 'Tavola disegnata');
+    }
+    history.back();
+  };
+}
+function formMat(p) {
+  let st = 'comprare';
+  apriPPanel(`<h3>Materiale</h3>
+    <label class="p-campo">COSA<input id="fmN" maxlength="80" placeholder="es. guide push-to-open 35 cm"></label>
+    <div class="riga" style="gap:8px"><label class="p-campo" style="flex:1">QUANTITÀ<input type="number" id="fmQ" min="1" value="1"></label><label class="p-campo" style="flex:1">PREZZO CAD. (€)<input type="number" id="fmP" inputmode="decimal" step="0.01" placeholder="0,00"></label></div>
+    <div class="p-campo">STATO<div class="p-scelte" id="fmS">${M_STATI.map(k => `<button data-v="${k}">${k}</button>`).join('')}</div></div>
+    <label class="p-campo">LINK DEL NEGOZIO (FACOLTATIVO)<input id="fmL" inputmode="url" placeholder="https://..."></label>
+    <button class="p-ok" id="fmOk">AGGIUNGI ALLA DISTINTA</button>`);
+  const sel = () => $('fmS').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === st));
+  $('fmS').querySelectorAll('button').forEach(b => b.onclick = () => { st = b.dataset.v; sel(); }); sel();
+  $('fmOk').onclick = () => {
+    const nome = $('fmN').value.trim(); if (!nome) { toast('Scrivi cosa serve'); return; }
+    let link = $('fmL').value.trim(); if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+    const m = { nome, q: Math.max(1, parseInt($('fmQ').value, 10) || 1), prezzo: parseFloat(String($('fmP').value).replace(',', '.')) || 0, stato: st, link };
+    salvaP(p, { materiali: [...(p.materiali || []), m] }); history.back();
+  };
+}
 
 /* ---------- stato collegamento ---------- */
 let syncMsg = 'In collegamento…';

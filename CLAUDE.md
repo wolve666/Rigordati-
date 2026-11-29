@@ -28,6 +28,7 @@ Calendario condiviso in tempo reale per coppie e famiglie: impegni, domande con 
 - `dispositivi/{token}`: `token`, `email`, `nome`, `agg`.
 - Regole: lettura e scrittura solo per le email ammesse.
 - `famiglia/{id}` (condivisa, stesse regole di `voci`): `tipo: 'bimbo'` (`nome`, `sesso` m|f, `colore`, `creato`) oppure `tipo: 'evento'` (`cat`: cacca | malattia | medicina | visita | sport | impegno | altezza | peso, `bimbo`, `data`, `fine` solo malattia, `ora`, `testo`, `umore` buona|media|brutta, `cm`, `kg`).
+- `progetti/{id}` (condivisa, stesse regole di `voci`): `titolo`, `tipo` (app|elettronica|legno|officina|casa|altro), `stato` (idea|attivo|pezzi|pausa|finito), `prossimo`, `inizio`, `scadenza`, `link`, `tav` (numero tavola), `passi[]` {t, fatto}, `materiali[]` {nome, q, prezzo, stato comprare|ordinato|arrivato, link}, `note[]` {t, quando, autore, fissa}, `fermoDa`, `fine`, `autore`, `autoreNome`, `creato`, `agg`.
 - `ciclo/{uid}` (PRIVATO: regola `request.auth.uid == uid`): `imp` (`durata`, `flusso`, `promemoria`), `giorni` { 'AAAA-MM-GG': { flusso, dolore[], umore[], energia, sonno, pelle[], voglie[], pillola } }, `importato`. Si scrive tutto il documento con `setDoc`.
 
 ## Famiglia e Ciclo (v0.6.0)
@@ -36,6 +37,9 @@ Calendario condiviso in tempo reale per coppie e famiglie: impegni, domande con 
 - Disegni: `parti(b)` (retro, maglia, testa) usato da `avatar(b)` e da `figura(b, px)` (figura intera nella scena di `scenaBimbo`, con righello, bilancia e `graficoCrescita`); `#fBimbo.esteso` a tutto schermo trascinando in su; ritratti e `cacca(umore)` in SVG. Icone calendario da `CAT`, giorni di malattia con classe `.malato`.
 - Ciclo: overlay `#ciclo` con stile notturno fisso (non segue i temi), aperto da `apriCiclo()` dopo `sblocca()` (plugin `@capgo/capacitor-native-biometric`, permesso `USE_BIOMETRIC` in `patch-android.py`). Pannelli interni `apriPanel`/`chiudiPanel`. Calcoli in `cicloCalc()` e `faseDi()`; importazione Clue tollerante in `leggiClue()` (JSON/.cluedata o CSV). Si richiude dopo 3 minuti in sottofondo.
 - Promemoria APK aggiuntivi da `extraPromemoria()` (famiglia con ora, ciclo il giorno prima alle 9 con testo discreto).
+
+## Progetti di Nano (v0.7.0)
+- Overlay `#prog` in stile blueprint fisso (Big Shoulders Display, JetBrains Mono, Nothing You Could Do), aperto dalla scheda sotto il ciclo. Livelli di cronologia: `progAperto` → `pDett` (scheda tavola) → `pPanelOn` (moduli). `salvaP()` aggiorna i campi e gestisce lo stato automatico (materiale ordinato → `pezzi`, nessuno ordinato → `attivo`). Avanzamento = passi fatti / passi.
 
 ## Regole fisse dell'utente (rispettale sempre)
 - **Versione visibile** accanto al nome dell'app; toccandola: verifica aggiornamenti (oggi genera anche la notifica di prova).
