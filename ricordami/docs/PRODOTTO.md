@@ -106,6 +106,16 @@ Esempi di sinergie:
 | 5 — pacchetto | Conti come seconda app, account unico, sconto pacchetto |
 | Idee | Promemoria legati a un luogo, comandi vocali ("Ok Google, ricordami…" tramite condivisione), widget Android (con la versione TWA), assistente che suggerisce quando fare le cose rimandate troppe volte |
 
+## Aggiunte richieste (da fare)
+
+### Dettatura a voce: appunti, note e spesa (RicordaMi e Rigordati) — richiesta del 3/12/2026
+- **Dove:** un tasto microfono 🎙 nella finestra del + (promemoria e note) e sull'ultima riga del foglietto della spesa. In Rigordati, nella finestra di un nuovo biglietto.
+- **Promemoria:** dici "domani alle 9 chiamare Marco": il testo passa dallo stesso riconoscitore della scrittura, quindi data, ora, ripetizioni e lista vengono capite come quando scrivi.
+- **Spesa:** dettatura continua, **ogni pausa una riga nuova** ("latte… pane… carta igienica…"), oltre a "e" e virgole come già adesso. Il microfono resta acceso finché non lo tocchi di nuovo.
+- **Note:** il dettato va nel campo Note del promemoria aperto.
+- **Tecnica:** nell'APK il riconoscimento del browser non c'è, serve il riconoscitore di Android (plugin `@capacitor-community/speech-recognition`), che con il pacchetto lingua italiano funziona anche senza rete. Serve il permesso del microfono, chiesto solo al primo tocco. Nella versione web per computer si usa quello di Chrome.
+- **Rigordati:** stessa funzione nel suo `index.html` (Capacitor 6, plugin della stessa famiglia); da annotare anche nel suo CLAUDE.md alla prossima versione.
+
 ## Domande aperte per te
 
 1. ~~Nome~~ → **RicordaMi**. Resta da controllare: marchi (UIBM, EUIPO), dominio, nome sul Play Store.
