@@ -820,7 +820,7 @@ import { getAuth, initializeAuth, indexedDBLocalPersistence, signInWithCredentia
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, serverTimestamp, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { getMessaging, getToken, isSupported } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js';
 
-const VERSIONE = 'v0.7.0';
+const VERSIONE = 'v0.7.1';
 const REPO = 'wolve666/Rigordati-';
 // APK (Capacitor) o versione web?
 const NATIVO = !!window.Capacitor?.isNativePlatform?.();
@@ -1198,10 +1198,10 @@ async function registraTelefono() {
     if (token) await setDoc(doc(db, 'dispositivi', token), { token, email: io.email, nome: io.nome, piattaforma: 'web', agg: serverTimestamp() });
   } catch (e) { console.warn('Notifiche non registrate', e); }
 }
-async function avvisa(id, evento) {
+async function avvisa(id, evento, coll) {
   try {
     const idToken = await auth.currentUser.getIdToken();
-    const r = await fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken, id, evento, mioToken }) });
+    const r = await fetch(WORKER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken, id, evento, mioToken, coll }) });
     const j = await r.json();
     if (!j.ok) toast('Postino: ' + j.errore);
     else if (!j.inviati) toast('Nessun altro dispositivo ha le notifiche attive');
@@ -1214,7 +1214,8 @@ async function creaCanali() {
     { id: 'domande', name: 'Domande e risposte', importance: 5 },
     { id: 'impegni', name: 'Nuovi impegni', importance: 4 },
     { id: 'dafare', name: 'Cose da fare', importance: 3 },
-    { id: 'promemoria', name: 'Promemoria impegni', importance: 5 }
+    { id: 'promemoria', name: 'Promemoria impegni', importance: 5 },
+    { id: 'progetti', name: 'Progetti e idee', importance: 4 }
   ];
   for (const x of c) await P.FirebaseMessaging.createChannel({ ...x, visibility: 1, vibration: true, lights: true }).catch(() => {});
 }
@@ -1238,11 +1239,20 @@ async function registraNativo(chiesto = false) {
 }
 if (NATIVO) {
   P.FirebaseMessaging.addListener('tokenReceived', e => { if (io && e.token) { mioToken = e.token; setDoc(doc(db, 'dispositivi', e.token), { token: e.token, email: io.email, nome: io.nome, piattaforma: 'android', agg: serverTimestamp() }); } });
-  P.FirebaseMessaging.addListener('notificationActionPerformed', e => { daAprire = e.notification?.data?.id || null; apriSePronto(); });
+  P.FirebaseMessaging.addListener('notificationActionPerformed', e => {
+    const d = e.notification?.data || {};
+    if (d.coll === 'progetti') { progDaAprire = d.id || null; apriProgPronto(); } else { daAprire = d.id || null; apriSePronto(); }
+  });
   P.LocalNotifications.addListener('localNotificationActionPerformed', e => { daAprire = e.notification?.extra?.id || null; apriSePronto(); });
 }
 // toccando una notifica si apre la voce giusta
-let daAprire = null;
+let daAprire = null, progDaAprire = null;
+function apriProgPronto() {
+  if (!progDaAprire || !progetti.some(p => p.id === progDaAprire)) return;
+  const id = progDaAprire; progDaAprire = null;
+  if (foglioAperto) chiudiFoglio();
+  setTimeout(() => { if (!progAperto) apriProg(); if (pDett !== id) apriDett(id); }, 350);
+}
 function apriSePronto() {
   if (!daAprire || !tutte.some(v => v.id === daAprire)) return;
   const id = daAprire; daAprire = null;
@@ -1911,7 +1921,7 @@ function avviaProgetti() {
   if (staccaProg) staccaProg();
   staccaProg = onSnapshot(progCol, snap => {
     progErr = ''; progetti = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    disegnaFamiglia(); if (progAperto) disegnaProg(); if (pDett) disegnaDett();
+    disegnaFamiglia(); if (progAperto) disegnaProg(); if (pDett) disegnaDett(); apriProgPronto();
   }, err => { progErr = err.code; disegnaFamiglia(); if (progAperto) disegnaProg(); });
 }
 function cardProgHtml() {
@@ -1981,7 +1991,7 @@ function salvaP(p, campi) {
   }
   if (d.stato === 'pausa' && p.stato !== 'pausa') d.fermoDa = Date.now();
   Object.assign(p, d); disegnaDett();
-  updateDoc(doc(db, 'progetti', p.id), d).catch(e => toast('Non salvato: ' + (e.code || e.message)));
+  return updateDoc(doc(db, 'progetti', p.id), d).catch(e => { toast('Non salvato: ' + (e.code || e.message)); throw e; });
 }
 function disegnaDett() {
   const p = progetti.find(x => x.id === pDett); if (!p) { if (pDett) history.back(); return; }
@@ -2016,7 +2026,7 @@ function disegnaDett() {
   C.querySelectorAll('.ms').forEach(b => b.onclick = () => { const v = mat.map(x => ({ ...x })), m = v[+b.dataset.m]; m.stato = M_STATI[(M_STATI.indexOf(m.stato) + 1) % 3]; salvaP(p, { materiali: v }); });
   C.querySelectorAll('[data-xm]').forEach(b => b.onclick = () => salvaP(p, { materiali: mat.filter((_, i) => i !== +b.dataset.xm) }));
   $('dMatAgg').onclick = () => formMat(p);
-  $('dNotaAgg').onclick = () => { const t = $('dNota').value.trim(); if (!t) return; salvaP(p, { note: [...(p.note || []), { t, quando: Date.now(), autore: io.nome, fissa: false }] }); };
+  $('dNotaAgg').onclick = () => { const t = $('dNota').value.trim(); if (!t) return; salvaP(p, { note: [...(p.note || []), { t, quando: Date.now(), autore: io.nome, fissa: false }] }).then(() => avvisa(p.id, 'nota', 'progetti')).catch(() => {}); };
   C.querySelectorAll('[data-fn]').forEach(b => b.onclick = () => { const v = (p.note || []).map(x => ({ ...x })); v[+b.dataset.fn].fissa = !v[+b.dataset.fn].fissa; salvaP(p, { note: v }); });
   C.querySelectorAll('.nota-p').forEach(n => { let t; n.addEventListener('pointerdown', () => { t = setTimeout(() => { const v = (p.note || []).map(x => ({ ...x })); v[+n.dataset.n].fissa = !v[+n.dataset.n].fissa; salvaP(p, { note: v }); }, 550); }); ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => n.addEventListener(e, () => clearTimeout(t))); });
   C.querySelectorAll('[data-xn]').forEach(b => b.onclick = () => { if (confirm('Cancellare la nota?')) salvaP(p, { note: (p.note || []).filter((_, i) => i !== +b.dataset.xn) }); });
@@ -2053,7 +2063,8 @@ function formProg(id) {
     if (p) salvaP(p, d);
     else {
       const tav = Math.max(0, ...progetti.map(x => x.tav || 0)) + 1;
-      addDoc(progCol, { ...d, tav, passi: [], materiali: [], note: [], autore: io.email, autoreNome: io.nome, creato: serverTimestamp(), agg: Date.now(), ...(stato === 'pausa' ? { fermoDa: Date.now() } : {}) }).catch(e => toast('Non salvato: ' + (e.code || e.message)));
+      addDoc(progCol, { ...d, tav, passi: [], materiali: [], note: [], autore: io.email, autoreNome: io.nome, creato: serverTimestamp(), agg: Date.now(), ...(stato === 'pausa' ? { fermoDa: Date.now() } : {}) })
+        .then(r => avvisa(r.id, 'nuovo', 'progetti'), e => toast('Non salvato: ' + (e.code || e.message)));
       toast(stato === 'idea' ? 'Idea annotata' : 'Tavola disegnata');
     }
     history.back();

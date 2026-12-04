@@ -16,6 +16,7 @@ Calendario condiviso in tempo reale per coppie e famiglie: impegni, domande con 
 - **Firebase** (piano gratuito Spark, progetto `rigordati`): Firestore, Authentication con Google, Cloud Messaging (FCM). SDK web 10.12.2 da `gstatic.com`.
 - **Cloudflare Worker** `rigordati.wolve666.workers.dev` (file `cloudflare-worker.js`: NON va su GitHub Pages, si incolla nell'editor Cloudflare):
   - `POST /` con `{ idToken, id, evento, mioToken }`: verifica l'utente (Identity Toolkit + `API_KEY`), controlla `AMMESSI`, invia FCM a tutti i dispositivi tranne `mioToken`.
+  - Con `coll: 'progetti'` legge `progetti/{id}` e notifica nuova idea/progetto (`evento: 'nuovo'`) o ultima nota (`'nota'`); dati FCM con `coll` e `id`, canale `progetti`. Versione Worker attuale: v0.4.0.
   - Cron ogni minuto: invia i promemoria con `avvisoAt <= now`, poi cancella `avvisoAt`.
   - Segreti: `SA_JSON`, `API_KEY`, `AMMESSI`.
 - Direzione architetturale decisa: **ibrido**. Firebase per login e notifiche; accesso ai dati concentrato in **un unico modulo**, così da poter migrare i dati su Cloudflare in futuro. Preferire una struttura ordinata e scalabile anche se più lenta da scrivere.
