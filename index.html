@@ -614,6 +614,39 @@ input[type=number]{width:100%;font-family:var(--ui);font-size:1.05rem;color:var(
 .compra{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(232,241,255,.3);font-size:.74rem}
 .compra span{flex:1;min-width:0}.compra small{display:block;font-size:.55rem;opacity:.7}
 @media (prefers-reduced-motion:reduce){.tav,.prog-card{animation:none!important}}
+
+/* ---------- foglietto della spesa (come in RicordaMi) ---------- */
+.fs{--f-carta:#FBF8F0;--f-righe:#D7E0EC;--f-margine:#EBA7A3;--f-penna:#22337A;--f-leg:#2E2C2C;--f-rame:#C88A5E;--rigo:42px}
+.carta-spesa{display:block;width:100%;text-align:left;border:0;margin:0 0 16px;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;background:var(--f-carta);color:var(--f-penna);box-shadow:0 4px 0 rgba(36,48,74,.14);font-family:var(--mano)}
+.carta-spesa .legatura{padding:8px 0 7px;gap:26%}.carta-spesa .legatura i{width:28px;height:8px}
+.carta-spesa b{display:block;font-size:1.6rem;font-weight:700;padding:4px 14px 0;line-height:32px}
+.carta-spesa span{display:block;padding:0 14px 12px;font-size:1.25rem;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.legatura{display:flex;justify-content:center;gap:22%;background:var(--f-leg);padding:12px 0 10px;border-bottom:1px solid rgba(0,0,0,.35)}
+.legatura i{width:54px;height:14px;border-radius:8px;background:#141313;box-shadow:inset 0 2px 0 var(--f-rame),inset 0 -1px 0 rgba(255,255,255,.08)}
+.foglio.blocco{padding:0;background:var(--f-carta);max-height:86vh;overflow-y:auto;display:flex;flex-direction:column}
+.foglio.blocco .legatura{position:sticky;top:0;z-index:2;border-radius:26px 26px 0 0}
+.carta{flex:1;padding:0 18px 0 62px;background:linear-gradient(90deg,transparent 46px,var(--f-margine) 46px,var(--f-margine) 48px,transparent 48px),repeating-linear-gradient(transparent 0,transparent calc(var(--rigo) - 1px),var(--f-righe) calc(var(--rigo) - 1px),var(--f-righe) var(--rigo));color:var(--f-penna);font-family:var(--mano);min-height:340px}
+.carta-testa{display:flex;align-items:center;min-height:var(--rigo)}
+.carta-testa h2{flex:1;margin:0;padding-top:6px;font-weight:700;font-size:1.9rem;line-height:var(--rigo)}
+.righe-blocco{list-style:none;margin:0;padding:0}
+.righe-blocco li{height:var(--rigo);display:flex;align-items:flex-end;padding-bottom:2px;font-size:1.6rem;font-weight:500;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;animation:scritta .35s ease-out}
+.righe-blocco .parola{position:relative;display:inline-block;line-height:1.1;padding:0 2px;max-width:100%;white-space:nowrap;overflow:visible;text-overflow:ellipsis}
+.righe-blocco .parola small{font-size:.55em;opacity:.55;font-family:var(--ui)}
+.righe-blocco li.fatto .parola{opacity:.62}
+.cancellatura{position:absolute;left:-12px;top:0;height:100%;overflow:visible;pointer-events:none}
+.cancellatura path{fill:none;stroke:var(--f-penna);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cancellatura.disegna path{stroke-dasharray:1;stroke-dashoffset:1;animation:penna .38s cubic-bezier(.5,0,.3,1) forwards}
+.scrivi-blocco{display:block;width:100%;height:var(--rigo);border:0;outline:none;background:transparent;color:var(--f-penna);font-family:var(--mano);font-size:1.6rem;font-weight:500;padding:10px 2px 0}
+.scrivi-blocco::placeholder{color:var(--f-penna);opacity:.35}
+.aiuto-blocco{margin:0;font-family:var(--ui);font-size:.78rem;line-height:var(--rigo);color:#8a8f9c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.azioni-blocco{position:sticky;bottom:0;display:flex;gap:10px;padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px));background:var(--f-carta);border-top:1px solid var(--f-righe)}
+.azioni-blocco button{flex:1;border:0;border-radius:16px;padding:13px;font-family:var(--ui);font-weight:600;font-size:1rem;cursor:pointer;background:#ECEAE3;color:#24304A}
+.azioni-blocco button.prim{background:#4B5BD6;color:#fff}
+.azioni-blocco button:disabled{opacity:.45}
+.toast .toast-az{margin-left:12px;border:0;background:none;color:#FFD66B;font-weight:700;font-family:var(--ui);font-size:.95rem;cursor:pointer;pointer-events:auto}
+.toast:has(.toast-az){pointer-events:auto}
+@keyframes penna{to{stroke-dashoffset:0}}
+@keyframes scritta{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -651,6 +684,7 @@ input[type=number]{width:100%;font-family:var(--ui);font-size:1.05rem;color:var(
 
     <section class="vista" id="v-todo">
       <div class="titolo-sez">Da fare</div>
+      <button class="carta-spesa fs" id="cartaSpesa"><div class="legatura" aria-hidden="true"><i></i><i></i></div><b>🛒 Spesa</b><span id="cartaSpesaT">Tocca per scrivere la lista</span></button>
       <div class="lista" id="listaTodo"></div>
     </section>
 
@@ -804,6 +838,21 @@ input[type=number]{width:100%;font-family:var(--ui);font-size:1.05rem;color:var(
   <div class="p-panel" id="pPanel"></div>
 </div>
 
+<!-- foglietto della spesa -->
+<section class="foglio blocco fs" id="fSpesa" role="dialog" aria-labelledby="bkTitolo">
+  <div class="legatura" aria-hidden="true"><i></i><i></i></div>
+  <div class="carta">
+    <div class="carta-testa"><h2 id="bkTitolo">🛒 Spesa</h2></div>
+    <ul class="righe-blocco" id="bkVoci"></ul>
+    <input class="scrivi-blocco" id="bkNuova" placeholder="scrivi qui…" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Aggiungi alla spesa">
+    <p class="aiuto-blocco" id="bkAiuto">Scrivi e premi invio. Con le virgole ne aggiungi tante insieme. Tocca due volte per depennare.</p>
+  </div>
+  <div class="azioni-blocco">
+    <button id="bkTogli">Togli i depennati</button>
+    <button class="prim" id="bkCondividi">Condividi</button>
+  </div>
+</section>
+
 <div id="accesso">
   <h1 class="logo">Rigordati!!</h1>
   <p>Il frigo di casa, ma nel telefono. Entra con il tuo account Google.</p>
@@ -820,7 +869,7 @@ import { getAuth, initializeAuth, indexedDBLocalPersistence, signInWithCredentia
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, serverTimestamp, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { getMessaging, getToken, isSupported } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js';
 
-const VERSIONE = 'v0.7.1';
+const VERSIONE = 'v0.8.0';
 const REPO = 'wolve666/Rigordati-';
 // APK (Capacitor) o versione web?
 const NATIVO = !!window.Capacitor?.isNativePlatform?.();
@@ -994,6 +1043,7 @@ function disegnaDomande() {
   riempi('listaDomande', l, 'Nessuna domanda', 'Scrivi qualcosa con il punto di domanda per chiedere.');
 }
 function disegnaTodo() {
+  disegnaSpesa();
   const l = tutte.filter(v => v.tipo === 'todo').sort((a,b) => (a.fatto?1:0) - (b.fatto?1:0) || recenti(a,b));
   riempi('listaTodo', l, 'Tutto fatto!', 'Qui finiscono le cose da prendere o da fare.');
 }
@@ -1256,6 +1306,7 @@ function apriProgPronto() {
 function apriSePronto() {
   if (!daAprire || !tutte.some(v => v.id === daAprire)) return;
   const id = daAprire; daAprire = null;
+  if (tutte.find(v => v.id === id)?.tipo === 'spesa') { if (attuale() !== 'v-todo') vaiA('v-todo'); setTimeout(apriSpesa, 350); return; }
   if (foglioAperto) chiudiFoglio();
   setTimeout(() => apriDettaglio(id), 350);
 }
@@ -2088,6 +2139,96 @@ function formMat(p) {
   };
 }
 
+/* ---------- foglietto della spesa (preso da RicordaMi) ---------- */
+// righe salvate in voci con tipo 'spesa': stesse regole e stesso postino delle altre voci
+const vociSpesa = () => tutte.filter(v => v.tipo === 'spesa').sort((a, b) => (a.ord || 0) - (b.ord || 0));
+function dividi(testo) {
+  return String(testo || '').split(/\s*(?:,|;|\n|\s+e\s+(?=\S))\s*/i).map(t => t.trim().replace(/^[-•*]\s*/, '')).filter(Boolean)
+    .map(t => t.charAt(0).toUpperCase() + t.slice(1)).slice(0, 30);
+}
+function casuale(seme) {
+  let a = Math.floor((seme % 1) * 2 ** 32) >>> 0 || 1;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+// la penna depenna con un gesto diverso ogni volta: riga storta, doppia passata, codina, scarabocchio
+function segno(seme, w, h) {
+  const r = casuale(seme), n = v => Math.round(v * 10) / 10, tipo = Math.floor(r() * 4);
+  const da = -4 - r() * 6, a = w + 3 + r() * 8, y1 = h * (.55 + r() * .25), y2 = h * (.25 + r() * .25);
+  const curva = (x0, y0, x1, y1_, piega) => `M${n(x0)} ${n(y0)} Q${n((x0 + x1) / 2 + (r() - .5) * w * .2)} ${n((y0 + y1_) / 2 + piega)} ${n(x1)} ${n(y1_)}`;
+  if (tipo === 0) return curva(da, y1, a, y2, (r() - .5) * h * .5);
+  if (tipo === 1) return `${curva(da, y1, a, y2, (r() - .5) * h * .4)} ${curva(a - r() * 6, y2 + h * (.12 + r() * .12), da + r() * 8, y1 + h * (.05 + r() * .1), (r() - .5) * h * .4)}`;
+  if (tipo === 2) return `${curva(da, y1, a, y2, (r() - .5) * h * .4)} q${n(4 + r() * 4)} ${n(-2 - r() * 3)} ${n(2 + r() * 3)} ${n(5 + r() * 4)}`;
+  const passi = Math.max(5, Math.round(w / (9 + r() * 5)));
+  let d = `M${n(da)} ${n(h * .55)}`;
+  for (let i = 1; i <= passi; i++) { const x = da + (a - da) * i / passi; d += ` L${n(x + (r() - .5) * 3)} ${n(i % 2 ? h * (.22 + r() * .12) : h * (.68 + r() * .14))}`; }
+  return d;
+}
+let appenaDepennato = null, ultimoTocco = null, aiutoDato = false;
+function disegnaCartaSpesa() {
+  const da = vociSpesa().filter(v => !v.fatto);
+  $('cartaSpesaT').textContent = da.length ? `${da.length} da prendere · ${da.slice(0, 5).map(v => v.testo).join(', ')}${da.length > 5 ? '…' : ''}` : 'Non manca niente: tocca per scrivere';
+}
+function apriSpesa() { disegnaSpesa(); if (foglioAperto !== 'fSpesa') passaA('fSpesa'); if (!vociSpesa().length) setTimeout(() => $('bkNuova').focus({ preventScroll: true }), 350); }
+function disegnaSpesa() {
+  disegnaCartaSpesa();
+  const voci = vociSpesa(), dep = voci.filter(v => v.fatto).length;
+  $('bkVoci').innerHTML = voci.map(v => `<li data-id="${v.id}" class="${v.fatto ? 'fatto' : ''}"><span class="parola">${esc(v.testo)}${v.autore && v.autore !== io?.email ? `<small> ${esc(v.autoreNome || '')}</small>` : ''}</span></li>`).join('');
+  $('bkTogli').disabled = !dep; $('bkTogli').textContent = dep ? `Togli i depennati (${dep})` : 'Togli i depennati';
+  $('bkCondividi').disabled = !voci.some(v => !v.fatto);
+  $('bkAiuto').hidden = voci.length > 2;
+  const anima = appenaDepennato; appenaDepennato = null;
+  requestAnimationFrame(() => $('bkVoci').querySelectorAll('li.fatto').forEach(li => {
+    const v = voci.find(x => x.id === li.dataset.id), parola = li.querySelector('.parola'); if (!v || !parola) return;
+    const w = parola.offsetWidth, h = parola.offsetHeight, ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'cancellatura' + (anima === v.id ? ' disegna' : ''));
+    svg.setAttribute('viewBox', `-12 0 ${w + 24} ${h}`); svg.style.width = (w + 24) + 'px';
+    const path = document.createElementNS(ns, 'path'); path.setAttribute('d', segno(v.segno ?? (parseInt(v.id.slice(-5), 36) % 997) / 997, w, h)); path.setAttribute('pathLength', '1');
+    svg.append(path); parola.append(svg);
+  }));
+}
+function depenna(id) {
+  const v = tutte.find(x => x.id === id); if (!v) return;
+  const fatto = !v.fatto; if (fatto) appenaDepennato = id;
+  if (navigator.vibrate) navigator.vibrate(12);
+  updateDoc(doc(db, 'voci', id), { fatto, segno: fatto ? Math.random() : null }).catch(e => toast('Non salvato: ' + e.code));
+}
+$('bkVoci').addEventListener('pointerup', e => {
+  const li = e.target.closest('li[data-id]'); if (!li) return;
+  const t = performance.now();
+  if (ultimoTocco && ultimoTocco.id === li.dataset.id && t - ultimoTocco.t < 380) { ultimoTocco = null; depenna(li.dataset.id); return; }
+  ultimoTocco = { id: li.dataset.id, t };
+  if (!aiutoDato) setTimeout(() => { if (ultimoTocco?.t === t && !aiutoDato) { aiutoDato = true; toast('Tocca due volte per depennare'); } }, 420);
+});
+$('bkVoci').addEventListener('dblclick', e => e.preventDefault());
+async function aggiungiSpesa() {
+  const cose = dividi($('bkNuova').value); if (!cose.length) return;
+  $('bkNuova').value = '';
+  const base = Math.max(Date.now(), ...vociSpesa().map(v => (v.ord || 0) + 1));
+  let ultimo = null;
+  for (const [i, testo] of cose.entries()) {
+    const d = { tipo: 'spesa', testo, ord: base + i, fatto: false, autore: io.email, autoreNome: io.nome, creato: serverTimestamp() };
+    if (i === cose.length - 1) d.annuncio = cose.join(', ');
+    ultimo = addDoc(collection(db, 'voci'), d);
+  }
+  if (navigator.vibrate) navigator.vibrate(12);
+  requestAnimationFrame(() => $('bkNuova').scrollIntoView({ block: 'nearest' }));
+  try { const r = await ultimo; avvisa(r.id, 'nuova'); } catch (e) { toast('Non salvato: ' + (e.code || e.message)); }
+}
+$('bkNuova').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); aggiungiSpesa(); } };
+$('bkNuova').onblur = () => aggiungiSpesa(); // quello che hai scritto non va perso
+$('bkTogli').onclick = () => {
+  const via = vociSpesa().filter(v => v.fatto);
+  via.forEach(v => deleteDoc(doc(db, 'voci', v.id)).catch(() => {}));
+  toast(via.length === 1 ? 'Tolto dal foglietto' : `Tolti ${via.length} dal foglietto`, 'Annulla', () => via.forEach(({ id, ...d }) => setDoc(doc(db, 'voci', id), d).catch(() => {})));
+};
+$('bkCondividi').onclick = async () => {
+  const t = '🛒 Spesa\n' + vociSpesa().filter(v => !v.fatto).map(v => `– ${v.testo}`).join('\n');
+  try { if (navigator.share) { await navigator.share({ text: t }); return; } } catch (_) { return; }
+  try { await navigator.clipboard.writeText(t); toast('Lista copiata: incollala dove vuoi'); }
+  catch (_) { window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank'); }
+};
+$('cartaSpesa').onclick = apriSpesa;
+
 /* ---------- stato collegamento ---------- */
 let syncMsg = 'In collegamento…';
 function statoSync(cls, msg) { $('sync').className = 'sync ' + cls; syncMsg = msg; }
@@ -2191,7 +2332,11 @@ if (NATIVO) setTimeout(() => controllaAgg(false), 2500);
 })();
 
 /* ---------- extra ---------- */
-function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
+function toast(t, az, fn) {
+  const el = $('toast'); el.textContent = t;
+  if (az) { const b = document.createElement('button'); b.className = 'toast-az'; b.textContent = az; b.onclick = () => { fn(); el.classList.remove('on'); }; el.append(b); }
+  el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), az ? 5000 : 2200);
+}
 function coriandoli(x, y) {
   const col = ['#FF6B5B','#3FAF6A','#E9548A','#E2B400','#24304A'];
   for (let i = 0; i < 18; i++) {

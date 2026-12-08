@@ -25,7 +25,7 @@ Calendario condiviso in tempo reale per coppie e famiglie: impegni, domande con 
 - `data-tema` su `<html>` (assente = "frigo", `inchiostro` = Inchiostro quieto); salvato in `localStorage` `rigordati-tema`, applicato da uno script in `<head>`. Ogni tema ridefinisce le variabili CSS e gli stili con il selettore `[data-tema="..."]`. Nuovi temi: aggiungere blocco CSS + voce in `#fTemi` + colore in `COLORE_TEMA`. Temi di festa: `festa-scura`, `festa-chiara` (selettore comune `[data-tema^="festa"]`); decorazioni come immagini SVG in data URI dentro il CSS, generate da script Python (fiori, papel picado, calaveras); elementi `.deco-top`, `.deco-bottom`, `.petali`, `.eroe`. Icone della barra: `nav .tab[data-v=...] .ic` con immagine per tema. Iconcine dei biglietti: `iconaVoce()` con lista `ICONE` di parole chiave.
 
 ## Dati Firestore
-- `voci/{id}`: `tipo` (`impegno` | `domanda` | `todo`), `testo`, `data` (`AAAA-MM-GG`), `ora` (`HH:MM`), `autore`, `autoreNome`, `creato`, `fatto`, `risposte[]` (`email, nome, testo, quando`), `avvisoAt` (ms, solo impegni futuri).
+- `voci/{id}`: `tipo` (`impegno` | `domanda` | `todo` | `spesa`; la spesa ha `ord` (ms, ordine di scrittura), `fatto`, `segno` (seme del tratto di penna), `annuncio` sull'ultima riga aggiunta insieme), `testo`, `data` (`AAAA-MM-GG`), `ora` (`HH:MM`), `autore`, `autoreNome`, `creato`, `fatto`, `risposte[]` (`email, nome, testo, quando`), `avvisoAt` (ms, solo impegni futuri).
 - `dispositivi/{token}`: `token`, `email`, `nome`, `agg`.
 - Regole: lettura e scrittura solo per le email ammesse.
 - `famiglia/{id}` (condivisa, stesse regole di `voci`): `tipo: 'bimbo'` (`nome`, `sesso` m|f, `colore`, `creato`) oppure `tipo: 'evento'` (`cat`: cacca | malattia | medicina | visita | sport | impegno | altezza | peso, `bimbo`, `data`, `fine` solo malattia, `ora`, `testo`, `umore` buona|media|brutta, `cm`, `kg`).
@@ -41,6 +41,9 @@ Calendario condiviso in tempo reale per coppie e famiglie: impegni, domande con 
 
 ## Progetti di Nano (v0.7.0)
 - Overlay `#prog` in stile blueprint fisso (Big Shoulders Display, JetBrains Mono, Nothing You Could Do), aperto dalla scheda sotto il ciclo. Livelli di cronologia: `progAperto` → `pDett` (scheda tavola) → `pPanelOn` (moduli). `salvaP()` aggiorna i campi e gestisce lo stato automatico (materiale ordinato → `pezzi`, nessuno ordinato → `attivo`). Avanzamento = passi fatti / passi.
+
+## Spesa (v0.8.0)
+- Foglietto preso da RicordaMi (`ricordami/js/blocco.js` nei tag `ricordami-v*`): carta `#cartaSpesa` in cima a Da fare, foglio `#fSpesa` (classe `.fs` con le variabili `--f-*`). `dividi()`, `segno()`, doppio tocco su `#bkVoci`. Le righe `tipo: 'spesa'` non compaiono in calendario, domande o da fare.
 
 ## Regole fisse dell'utente (rispettale sempre)
 - **Versione visibile** accanto al nome dell'app; toccandola: verifica aggiornamenti (oggi genera anche la notifica di prova).

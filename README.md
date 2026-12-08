@@ -3,7 +3,7 @@
 **Il frigo di casa, ma nel telefono.**
 Calendario condiviso in tempo reale per la famiglia: impegni, domande e cose da fare, con notifiche push e promemoria automatici.
 
-Versione attuale: **v0.7.1** (APK Android + versione web per PC)
+Versione attuale: **v0.8.0** (APK Android + versione web per PC)
 App: https://wolve666.github.io/Rigordati-/
 
 ---
@@ -221,6 +221,7 @@ Se cambia `cloudflare-worker.js`, va reincollato anche su Cloudflare (la prima r
 
 | Versione | Novità |
 |---|---|
+| v0.8.0 | Foglietto della spesa come in RicordaMi, in cima a Da fare: blocchetto a righe con legatura, scrittura al volo (virgole, "e" e invio aggiungono più righe), doppio tocco depenna con un tratto di penna sempre diverso, togli i depennati con Annulla, condividi; condiviso in tempo reale con avviso all'altro |
 | v0.7.1 | Notifiche dei progetti: nuova idea, nuovo progetto e nuova nota arrivano all'altro (canale "Progetti e idee"); toccandole si apre la tavola. Richiede il Worker v0.4.0 |
 | v0.7.0 | Nuova sezione condivisa "I progetti di Nano" in stile blueprint (sotto il ciclo): tavole con stato, prossimo passo, avanzamento dai passi, cartiglio, note a matita fissabili, distinta materiali con stati e link, lista "da comprare" di tutti i progetti, idee della moglie, archivio dei finiti |
 | v0.6.3 | Scheda del figlio che si apre a tutto schermo trascinandola in su: figura intera proporzionata all'altezza vera accanto al righello, bilancia con il peso, cacchina di oggi, grafico di crescita; nuova voce Peso |
