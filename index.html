@@ -32,9 +32,16 @@ header{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
 .logo{font-family:var(--mano);font-weight:700;font-size:2.4rem;line-height:1;transform:rotate(-3deg);margin:0}
 .sync{width:12px;height:12px;border-radius:50%;border:0;background:#aab4c3;align-self:flex-end;margin:0 0 9px -4px;padding:0;cursor:pointer}
 .sync.ok{background:#3FAF6A}.sync.err{background:var(--corallo)}
-.tira{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));width:46px;height:46px;margin-left:-23px;border-radius:50%;background:var(--carta);box-shadow:0 3px 0 #9fc4cc;display:grid;place-items:center;font-size:1.5rem;z-index:8;transform:translateY(-80px);opacity:0}
-.tira.gira{animation:gira .8s linear infinite}
-@keyframes gira{to{rotate:360deg}}
+.tira{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));width:76px;height:76px;margin-left:-38px;z-index:8;transform:translateY(-90px);opacity:0;filter:drop-shadow(0 3px 0 rgba(36,48,74,.18));pointer-events:none}
+/* paperella che cammina: striscia di 8 fotogrammi (papera.png) */
+.papera{display:block;width:76px;height:76px;background:url(papera.png) 0 0/608px 76px no-repeat}
+.papera.cammina{animation:passi .72s steps(8) infinite}
+@keyframes passi{to{background-position:-608px 0}}
+.papera.mini{width:40px;height:40px;background-size:320px 40px}
+.papera.mini.cammina{animation-name:passiMini}
+@keyframes passiMini{to{background-position:-320px 0}}
+.barra-papera{position:relative;margin-top:30px}
+.barra-papera .papera{position:absolute;bottom:8px;left:0;margin-left:-20px;transition:left .2s}
 .ver{cursor:pointer;font-size:.75rem;color:var(--ink-soft);background:var(--carta);border-radius:10px;padding:2px 7px;align-self:flex-end;margin-bottom:6px}
 header .sp{flex:1}
 .btn-ico{border:0;background:var(--carta);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:1.1rem;box-shadow:0 2px 0 #9fc4cc;cursor:pointer;display:grid;place-items:center}
@@ -748,7 +755,7 @@ input[type=number]{width:100%;font-family:var(--ui);font-size:1.05rem;color:var(
 <div class="foglio finestra" id="fAgg">
   <h3>Rigordati!! <span id="aggVer"></span></h3>
   <p id="aggMsg"></p>
-  <div class="barra" id="aggBarra" hidden><i id="aggProg"></i></div>
+  <div class="barra-papera" id="aggBarra" hidden><i class="papera mini cammina" id="aggPapera"></i><div class="barra"><i id="aggProg"></i></div></div>
   <button class="btn-grande" id="aggScarica" hidden>Scarica l'aggiornamento</button>
   <button class="btn-sec" id="aggProva">Notifica di prova</button>
   <button class="btn-sec" id="aggChiudi">Chiudi</button>
@@ -861,7 +868,7 @@ input[type=number]{width:100%;font-family:var(--ui);font-size:1.05rem;color:var(
   <p class="errore" id="accErr"></p>
 </div>
 
-<div class="tira" id="tira">🦆</div>
+<div class="tira" id="tira"><i class="papera" id="tiraPapera"></i></div>
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -870,7 +877,7 @@ import { getAuth, initializeAuth, indexedDBLocalPersistence, signInWithCredentia
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, serverTimestamp, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { getMessaging, getToken, isSupported } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js';
 
-const VERSIONE = 'v0.8.1';
+const VERSIONE = 'v0.8.2';
 const REPO = 'wolve666/Rigordati-';
 // APK (Capacitor) o versione web?
 const NATIVO = !!window.Capacitor?.isNativePlatform?.();
@@ -2311,13 +2318,13 @@ async function controllaAgg(manuale) {
 async function aggiornaInApp(url) {
   const FS = P.Filesystem, FO = P.FileOpener, nome = 'aggiornamento.apk';
   $('aggScarica').disabled = true; $('aggScarica').textContent = 'Scarico…';
-  $('aggBarra').hidden = false; $('aggProg').style.width = '0%';
+  $('aggBarra').hidden = false; $('aggProg').style.width = '0%'; $('aggPapera').style.left = '0%';
   let ascolto = null;
   try {
     await FS.deleteFile({ path: nome, directory: 'CACHE' }).catch(() => {});
-    ascolto = await FS.addListener('progress', p => { if (p.contentLength > 0) $('aggProg').style.width = Math.round(p.bytes / p.contentLength * 100) + '%'; });
+    ascolto = await FS.addListener('progress', p => { if (p.contentLength > 0) { const pc = Math.round(p.bytes / p.contentLength * 100) + '%'; $('aggProg').style.width = pc; $('aggPapera').style.left = pc; } });
     const r = await FS.downloadFile({ url, path: nome, directory: 'CACHE', progress: true });
-    $('aggProg').style.width = '100%'; $('aggScarica').textContent = 'Installo…';
+    $('aggProg').style.width = '100%'; $('aggPapera').style.left = '100%'; $('aggScarica').textContent = 'Installo…';
     const percorso = r.path || (await FS.getUri({ path: nome, directory: 'CACHE' })).uri;
     await FO.open({ filePath: percorso, contentType: 'application/vnd.android.package-archive', openWithDefault: true });
     $('aggScarica').disabled = false; $('aggScarica').textContent = 'Installa di nuovo';
@@ -2345,18 +2352,20 @@ if (NATIVO) setTimeout(() => controllaAgg(false), 2500);
 
 /* ---------- trascina giù per aggiornare ---------- */
 (() => {
-  const m = document.querySelector('main'), t = $('tira'); let y0 = null, dy = 0;
+  const m = document.querySelector('main'), t = $('tira'), pa = $('tiraPapera'); let y0 = null, dy = 0;
   m.addEventListener('touchstart', e => { y0 = m.scrollTop <= 0 && !foglioAperto ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
   m.addEventListener('touchmove', e => {
     if (y0 === null) return;
     dy = Math.max(0, e.touches[0].clientY - y0);
     const k = Math.min(dy, 120);
-    t.style.transform = `translateY(${k - 60}px) rotate(${k * 3}deg)`; t.style.opacity = Math.min(1, k / 80);
+    // la paperella avanza di un passo ogni pochi pixel di trascinamento
+    t.style.transform = `translateY(${k - 70}px)`; t.style.opacity = Math.min(1, k / 80);
+    pa.style.backgroundPosition = `${-76 * (Math.floor(k / 14) % 8)}px 0`;
   }, { passive: true });
   m.addEventListener('touchend', async () => {
     if (y0 === null) return; y0 = null;
     if (dy < 90) { t.style.transform = ''; t.style.opacity = 0; return; }
-    t.style.transform = 'translateY(40px)'; t.classList.add('gira');
+    t.style.transform = 'translateY(40px)'; pa.style.backgroundPosition = ''; pa.classList.add('cammina');
     try { const r = await navigator.serviceWorker?.getRegistration(); await r?.update(); } catch (_) {}
     setTimeout(() => location.reload(), 400);
   });

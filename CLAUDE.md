@@ -67,7 +67,7 @@ Calendario condiviso in tempo reale per coppie e famiglie: impegni, domande con 
 - `firebaseConfig` e chiave VAPID sono pubbliche; il JSON dell'account di servizio è segreto e sta solo su Cloudflare.
 
 ## Idee e lavori aperti
-- Animazione di aggiornamento: **busta con "!!"** al centro dello schermo con effetto battito (zoom avanti/indietro) al posto della papera che gira.
+- Animazione di aggiornamento: fatta con la **paperella che cammina** (`papera.png`, striscia 8×160 px, classi `.papera`, `.cammina`, `.mini`; v0.8.2). L'idea precedente della busta con "!!" è superata.
 - Aggiornamenti APK dentro l'app (`aggiornaInApp`): Filesystem.downloadFile in CACHE, FileOpener apre l'installatore; il file si cancella all'avvio successivo. Non tornare al download via browser.
 - Risposta Sì/No/Forse direttamente dalla notifica (serve codice nativo).
 - Accoppiamento pubblico: **invito via email** dalle impostazioni (si inserisce la mail dell'altro, che accede con Google e accetta con un tocco), al posto della lista `AMMESSI` fissa.

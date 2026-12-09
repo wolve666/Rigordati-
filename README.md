@@ -3,7 +3,7 @@
 **Il frigo di casa, ma nel telefono.**
 Calendario condiviso in tempo reale per la famiglia: impegni, domande e cose da fare, con notifiche push e promemoria automatici.
 
-Versione attuale: **v0.8.1** (APK Android + versione web per PC)
+Versione attuale: **v0.8.2** (APK Android + versione web per PC)
 App: https://wolve666.github.io/Rigordati-/
 
 ---
@@ -221,6 +221,7 @@ Se cambia `cloudflare-worker.js`, va reincollato anche su Cloudflare (la prima r
 
 | Versione | Novità |
 |---|---|
+| v0.8.2 | Paperella con gli occhiali che cammina al posto della papera che ruota: segue il dito nel trascina giù per aggiornare e cammina sulla barra di scaricamento dell'aggiornamento (`papera.png`, 8 fotogrammi) |
 | v0.8.1 | Spesa più affidabile su Android: invio tramite modulo dopo la conferma della parola dalla tastiera, svuotamento della riga che chiude la composizione (niente parole che ricompaiono o si mescolano), niente doppioni, riga scritta salvata anche chiudendo il foglietto col tasto indietro o mettendo l'app in sottofondo, bozza ripristinata, ridisegno solo quando la lista cambia (niente sfarfallio) |
 | v0.8.0 | Foglietto della spesa come in RicordaMi, in cima a Da fare: blocchetto a righe con legatura, scrittura al volo (virgole, "e" e invio aggiungono più righe), doppio tocco depenna con un tratto di penna sempre diverso, togli i depennati con Annulla, condividi; condiviso in tempo reale con avviso all'altro |
 | v0.7.1 | Notifiche dei progetti: nuova idea, nuovo progetto e nuova nota arrivano all'altro (canale "Progetti e idee"); toccandole si apre la tavola. Richiede il Worker v0.4.0 |
