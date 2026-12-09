@@ -629,7 +629,8 @@ input[type=number]{width:100%;font-family:var(--ui);font-size:1.05rem;color:var(
 .carta-testa{display:flex;align-items:center;min-height:var(--rigo)}
 .carta-testa h2{flex:1;margin:0;padding-top:6px;font-weight:700;font-size:1.9rem;line-height:var(--rigo)}
 .righe-blocco{list-style:none;margin:0;padding:0}
-.righe-blocco li{height:var(--rigo);display:flex;align-items:flex-end;padding-bottom:2px;font-size:1.6rem;font-weight:500;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;animation:scritta .35s ease-out}
+.righe-blocco li{height:var(--rigo);display:flex;align-items:flex-end;padding-bottom:2px;font-size:1.6rem;font-weight:500;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;}
+.righe-blocco li.nuova{animation:scritta .35s ease-out}
 .righe-blocco .parola{position:relative;display:inline-block;line-height:1.1;padding:0 2px;max-width:100%;white-space:nowrap;overflow:visible;text-overflow:ellipsis}
 .righe-blocco .parola small{font-size:.55em;opacity:.55;font-family:var(--ui)}
 .righe-blocco li.fatto .parola{opacity:.62}
@@ -844,7 +845,7 @@ input[type=number]{width:100%;font-family:var(--ui);font-size:1.05rem;color:var(
   <div class="carta">
     <div class="carta-testa"><h2 id="bkTitolo">🛒 Spesa</h2></div>
     <ul class="righe-blocco" id="bkVoci"></ul>
-    <input class="scrivi-blocco" id="bkNuova" placeholder="scrivi qui…" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Aggiungi alla spesa">
+    <form id="bkForm" autocomplete="off"><input class="scrivi-blocco" id="bkNuova" placeholder="scrivi qui…" maxlength="300" autocomplete="off" autocorrect="off" enterkeyhint="send" aria-label="Aggiungi alla spesa"></form>
     <p class="aiuto-blocco" id="bkAiuto">Scrivi e premi invio. Con le virgole ne aggiungi tante insieme. Tocca due volte per depennare.</p>
   </div>
   <div class="azioni-blocco">
@@ -869,7 +870,7 @@ import { getAuth, initializeAuth, indexedDBLocalPersistence, signInWithCredentia
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, serverTimestamp, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { getMessaging, getToken, isSupported } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js';
 
-const VERSIONE = 'v0.8.0';
+const VERSIONE = 'v0.8.1';
 const REPO = 'wolve666/Rigordati-';
 // APK (Capacitor) o versione web?
 const NATIVO = !!window.Capacitor?.isNativePlatform?.();
@@ -1117,6 +1118,7 @@ function apriFoglio(id) {
 }
 function chiudiFoglio(daIndietro = false) {
   if (!foglioAperto) return;
+  if (foglioAperto === 'fSpesa') salvaRigaSospesa();
   $(foglioAperto).classList.remove('on'); $('velo').classList.remove('on');
   foglioAperto = null;
   if (!daIndietro) history.back();
@@ -2168,11 +2170,23 @@ function disegnaCartaSpesa() {
   const da = vociSpesa().filter(v => !v.fatto);
   $('cartaSpesaT').textContent = da.length ? `${da.length} da prendere · ${da.slice(0, 5).map(v => v.testo).join(', ')}${da.length > 5 ? '…' : ''}` : 'Non manca niente: tocca per scrivere';
 }
-function apriSpesa() { disegnaSpesa(); if (foglioAperto !== 'fSpesa') passaA('fSpesa'); if (!vociSpesa().length) setTimeout(() => $('bkNuova').focus({ preventScroll: true }), 350); }
+function apriSpesa() {
+  firmaSpesa = ''; disegnaSpesa();
+  // una riga scritta e non salvata (app chiusa di colpo) torna al suo posto
+  try { const b = localStorage.getItem('rigordati-spesa-bozza'); if (b && !$('bkNuova').value) $('bkNuova').value = b; } catch (_) {}
+  if (foglioAperto !== 'fSpesa') passaA('fSpesa');
+  if (!vociSpesa().length || $('bkNuova').value) setTimeout(() => $('bkNuova').focus({ preventScroll: true }), 350);
+}
+let firmaSpesa = '', visteSpesa = new Set();
 function disegnaSpesa() {
   disegnaCartaSpesa();
   const voci = vociSpesa(), dep = voci.filter(v => v.fatto).length;
-  $('bkVoci').innerHTML = voci.map(v => `<li data-id="${v.id}" class="${v.fatto ? 'fatto' : ''}"><span class="parola">${esc(v.testo)}${v.autore && v.autore !== io?.email ? `<small> ${esc(v.autoreNome || '')}</small>` : ''}</span></li>`).join('');
+  // ridisegno solo se qualcosa è cambiato davvero: niente sfarfallio a ogni sincronizzazione
+  const firma = voci.map(v => `${v.id}|${v.testo}|${v.fatto ? 1 : 0}|${v.segno ?? ''}`).join('~');
+  if (firma === firmaSpesa && !appenaDepennato) return;
+  firmaSpesa = firma;
+  const prima = visteSpesa; visteSpesa = new Set(voci.map(v => v.id));
+  $('bkVoci').innerHTML = voci.map(v => `<li data-id="${v.id}" class="${v.fatto ? 'fatto' : ''}${prima.size && !prima.has(v.id) ? ' nuova' : ''}"><span class="parola">${esc(v.testo)}${v.autore && v.autore !== io?.email ? `<small> ${esc(v.autoreNome || '')}</small>` : ''}</span></li>`).join('');
   $('bkTogli').disabled = !dep; $('bkTogli').textContent = dep ? `Togli i depennati (${dep})` : 'Togli i depennati';
   $('bkCondividi').disabled = !voci.some(v => !v.fatto);
   $('bkAiuto').hidden = voci.length > 2;
@@ -2200,9 +2214,21 @@ $('bkVoci').addEventListener('pointerup', e => {
   if (!aiutoDato) setTimeout(() => { if (ultimoTocco?.t === t && !aiutoDato) { aiutoDato = true; toast('Tocca due volte per depennare'); } }, 420);
 });
 $('bkVoci').addEventListener('dblclick', e => e.preventDefault());
-async function aggiungiSpesa() {
-  const cose = dividi($('bkNuova').value); if (!cose.length) return;
-  $('bkNuova').value = '';
+let staInviando = false, ultimaAggiunta = { t: '', quando: 0 };
+// svuota la riga chiudendo anche la parola che la tastiera sta ancora componendo,
+// altrimenti su Android la tastiera la riscrive dopo e la riga si mescola con la successiva
+function prendiRiga() {
+  const el = $('bkNuova'), t = el.value;
+  el.value = '';
+  try { localStorage.removeItem('rigordati-spesa-bozza'); } catch (_) {}
+  if (document.activeElement === el) { staInviando = true; el.blur(); el.focus({ preventScroll: true }); staInviando = false; }
+  return t;
+}
+async function aggiungiSpesa(testo) {
+  const cose = dividi(testo); if (!cose.length) return;
+  const chiave = cose.join(',').toLowerCase();
+  if (chiave === ultimaAggiunta.t && Date.now() - ultimaAggiunta.quando < 2500) return; // stessa riga mandata due volte dalla tastiera
+  ultimaAggiunta = { t: chiave, quando: Date.now() };
   const base = Math.max(Date.now(), ...vociSpesa().map(v => (v.ord || 0) + 1));
   let ultimo = null;
   for (const [i, testo] of cose.entries()) {
@@ -2214,8 +2240,13 @@ async function aggiungiSpesa() {
   requestAnimationFrame(() => $('bkNuova').scrollIntoView({ block: 'nearest' }));
   try { const r = await ultimo; avvisa(r.id, 'nuova'); } catch (e) { toast('Non salvato: ' + (e.code || e.message)); }
 }
-$('bkNuova').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); aggiungiSpesa(); } };
-$('bkNuova').onblur = () => aggiungiSpesa(); // quello che hai scritto non va perso
+// invio dalla tastiera: il modulo lo riceve solo dopo che la parola in composizione è stata confermata
+$('bkForm').onsubmit = e => { e.preventDefault(); aggiungiSpesa(prendiRiga()); };
+// chiudendo il foglietto o mettendo l'app in sottofondo, la riga scritta si salva da sola
+function salvaRigaSospesa() { if ($('bkNuova').value.trim()) aggiungiSpesa(prendiRiga()); }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && foglioAperto === 'fSpesa') salvaRigaSospesa(); });
+$('bkNuova').oninput = () => { try { localStorage.setItem('rigordati-spesa-bozza', $('bkNuova').value); } catch (_) {} };
+$('bkNuova').onblur = () => { if (!staInviando && $('bkNuova').value.trim()) aggiungiSpesa(prendiRiga()); }; // quello che hai scritto non va perso
 $('bkTogli').onclick = () => {
   const via = vociSpesa().filter(v => v.fatto);
   via.forEach(v => deleteDoc(doc(db, 'voci', v.id)).catch(() => {}));
