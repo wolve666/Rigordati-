@@ -148,8 +148,12 @@ service cloud.firestore {
       return request.auth != null &&
         request.auth.token.email in ['EMAIL_1', 'EMAIL_2'];
     }
-    match /{doc=**} {
-      allow read, write: if ok();
+    match /voci/{id}        { allow read, write: if ok(); }
+    match /dispositivi/{id} { allow read, write: if ok(); }
+    match /famiglia/{id}    { allow read, write: if ok(); }
+    match /progetti/{id}    { allow read, write: if ok(); }
+    match /ciclo/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
     }
   }
 }
