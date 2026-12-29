@@ -186,7 +186,7 @@ service cloud.firestore {
 3. Attendere 2-3 minuti per la pubblicazione di GitHub Pages.
 4. Sul telefono: trascinare giù nell'app. Se serve, chiuderla dalle app recenti e riaprirla.
 
-Se cambia `cloudflare-worker.js`, va reincollato anche su Cloudflare (la prima riga del file riporta la versione).
+Se cambia `cloudflare-worker.js`, va ripubblicato anche su Cloudflare: il push su GitHub non basta (la prima riga del file riporta la versione).
 
 > **Attenzione:** non cancellare i dati del sito `wolve666.github.io` da Chrome: lo stesso indirizzo ospita anche altre app e i loro dati andrebbero persi.
 
