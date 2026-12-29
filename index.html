@@ -57,6 +57,14 @@ main{flex:1;overflow-y:auto;padding:4px 14px 120px}
 .mese{background:var(--carta);border-radius:22px;padding:12px 10px 10px;box-shadow:0 3px 0 #9fc4cc}
 .mese-top{display:flex;align-items:center;justify-content:space-between;padding:0 6px 8px}
 .mese-top h2{margin:0;font-size:1.25rem;font-weight:600;text-transform:capitalize}
+.mese-top button,.spunta,.sync,.btn-ico,.ver{position:relative}
+.spunta{position:absolute}
+/* aree di tocco comode, aspetto invariato */
+.mese-top button::after,.spunta::after{content:"";position:absolute;inset:-8px}
+.sync::after{content:"";position:absolute;inset:-14px -6px}
+.btn-ico::after{content:"";position:absolute;inset:-3px}
+/* versione web su schermi stretti: il tasto Scarica va sotto, senza coprire il nome */
+@media (max-width:480px){header:has(#btnScarica:not([hidden])){flex-wrap:wrap;gap:8px 5px}header:has(#btnScarica:not([hidden])) .logo{font-size:2.1rem}header #btnScarica:not([hidden]){order:9;flex:1 1 100%}}
 .mese-top button{border:0;background:var(--frigo);border-radius:50%;width:34px;height:34px;font-size:1.1rem;color:var(--ink);cursor:pointer}
 .griglia{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
 .griglia .gs{font-size:.75rem;color:var(--ink-soft);padding-bottom:4px}
@@ -877,7 +885,7 @@ import { getAuth, initializeAuth, indexedDBLocalPersistence, signInWithCredentia
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, serverTimestamp, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { getMessaging, getToken, isSupported } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js';
 
-const VERSIONE = 'v0.8.2';
+const VERSIONE = 'v0.8.3';
 const REPO = 'wolve666/Rigordati-';
 // APK (Capacitor) o versione web?
 const NATIVO = !!window.Capacitor?.isNativePlatform?.();
